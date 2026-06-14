@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIMCO ABACUS - Student Management System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    min-height:100vh;
+}
+
+.header{
+    background:#0f172a;
+    color:white;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.15);
+}
+
+.header h1{
+    font-size:42px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.header p{
+    margin-top:8px;
+    opacity:.8;
+}
+
+.navbar{
+    background:white;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.05);
+}
+
+.nav-btn{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:12px 25px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+.dashboard{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.hero{
+    background:white;
+    border-radius:20px;
+    padding:50px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.hero h2{
+    color:#0f172a;
+    font-size:34px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#64748b;
+    font-size:17px;
+}
+
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    margin-top:35px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:280px;
+    padding:30px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    font-size:40px;
+    color:#2563eb;
+}
+
+.card p{
+    color:#64748b;
+    margin-top:10px;
+}
+
+.quick-actions{
+    margin-top:40px;
+}
+
+.quick-actions h2{
+    text-align:center;
+    color:#0f172a;
+    margin-bottom:25px;
+}
+
+.action-grid{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.action-card{
+    background:white;
+    width:350px;
+    padding:35px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.action-card .icon{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.action-card h3{
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.action-card p{
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+.action-btn{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:12px 25px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.footer{
+    text-align:center;
+    margin-top:50px;
+    padding:20px;
+    color:#64748b;
+}
+
+@media(max-width:768px){
+
+.navbar{
+    flex-direction:column;
+    align-items:center;
+}
+
+.hero{
+    padding:30px;
+}
+
+.hero h2{
+    font-size:28px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🧮 LIMCO ABACUS</h1>
+    <p>Student Management System</p>
+</div>
+
+<div class="navbar">
+    <a href="add-student.html" class="nav-btn">➕ Add Student</a>
+    <a href="view-students.html" class="nav-btn">👥 View Students</a>
+</div>
+
+<div class="dashboard">
+
+    <div class="hero">
+        <h2>Welcome to LIMCO ABACUS</h2>
+        <p>
+            Manage admissions, student records and academic information
+            through a professional student management system.
+        </p>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>0</h3>
+            <p>Total Students</p>
+        </div>
+
+        <div class="card">
+            <h3>0</h3>
+            <p>Active Batches</p>
+        </div>
+
+        <div class="card">
+            <h3>0</h3>
+            <p>New Admissions</p>
+        </div>
+
+    </div>
+
+    <div class="quick-actions">
+
+        <h2>Quick Actions</h2>
+
+        <div class="action-grid">
+
+            <div class="action-card">
+                <div class="icon">➕</div>
+                <h3>Add Student</h3>
+                <p>Register a new student with complete details.</p>
+                <a href="add-student.html" class="action-btn">
+                    Open Form
+                </a>
+            </div>
+
+            <div class="action-card">
+                <div class="icon">👥</div>
+                <h3>View Students</h3>
+                <p>Search and manage all registered students.</p>
+                <a href="view-students.html" class="action-btn">
+                    Open Records
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    © 2026 LIMCO ABACUS | Student Management System
+</div>
+
+</body>
+</html>

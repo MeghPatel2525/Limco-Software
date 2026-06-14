@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Students - LIMCO ABACUS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+.header{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:30px;
+    box-shadow:0 4px 15px rgba(0,0,0,.15);
+}
+
+.header h1{
+    font-size:38px;
+}
+
+.navbar{
+    background:white;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.05);
+}
+
+.nav-btn{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:12px 25px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    background:#1d4ed8;
+}
+
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.search-box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.search-box h2{
+    margin-bottom:15px;
+    color:#0f172a;
+}
+
+.search-box input{
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+}
+
+.table-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.table-header{
+    background:#0f172a;
+    color:white;
+    padding:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#e2e8f0;
+    padding:15px;
+    text-align:left;
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+tr:hover{
+    background:#f8fafc;
+}
+
+.edit-btn{
+    background:#f59e0b;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-right:5px;
+}
+
+.delete-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.no-data{
+    text-align:center;
+    padding:30px;
+    color:#64748b;
+}
+
+/* Modal */
+
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.5);
+    z-index:1000;
+    overflow:auto;
+}
+
+.modal-content{
+    background:white;
+    max-width:700px;
+    margin:40px auto;
+    padding:30px;
+    border-radius:20px;
+}
+
+.modal-content h2{
+    margin-bottom:20px;
+    color:#0f172a;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+}
+
+.form-group textarea{
+    resize:none;
+    height:100px;
+}
+
+.modal-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.save-btn{
+    background:#10b981;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.cancel-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+@media(max-width:768px){
+    table{
+        display:block;
+        overflow-x:auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>👥 View Students</h1>
+</div>
+
+<div class="navbar">
+    <a href="index.html" class="nav-btn">🏠 Home</a>
+    <a href="add-student.html" class="nav-btn">➕ Add Student</a>
+</div>
+
+<div class="container">
+
+<div class="search-box">
+    <h2>🔍 Search Student</h2>
+    <input type="text" id="searchInput" placeholder="Search student by name...">
+</div>
+
+<div class="table-card">
+
+<div class="table-header">
+    <h2>Student Records</h2>
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Parent</th>
+<th>Contact</th>
+<th>Level</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="studentTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- Edit Modal -->
+
+<div id="editModal" class="modal">
+
+<div class="modal-content">
+
+<h2>Edit Student Details</h2>
+
+<input type="hidden" id="editIndex">
+
+<div class="form-group">
+<label>Student ID</label>
+<input type="text" id="editId">
+</div>
+
+<div class="form-group">
+<label>Student Name</label>
+<input type="text" id="editName">
+</div>
+
+<div class="form-group">
+<label>Age</label>
+<input type="number" id="editAge">
+</div>
+
+<div class="form-group">
+<label>Parent Name</label>
+<input type="text" id="editParent">
+</div>
+
+<div class="form-group">
+<label>Contact Number</label>
+<input type="text" id="editContact">
+</div>
+
+<div class="form-group">
+<label>Course Level</label>
+<input type="text" id="editLevel">
+</div>
+
+<div class="form-group">
+<label>Address</label>
+<textarea id="editAddress"></textarea>
+</div>
+
+<div class="modal-buttons">
+<button onclick="saveEdit()" class="save-btn">
+Save Changes
+</button>
+
+<button onclick="closeModal()" class="cancel-btn">
+Cancel
+</button>
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+// Load students
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+// Import 40 students automatically (runs only once)
+if(!localStorage.getItem("studentsImported")){
+
+students = [
+
+{name:"PATEL SWAYAM RAHULKUMAR"},
+{name:"PANCHAL DEVANSH SUKESHKUMAR"},
+{name:"SAMATRI SURESHKUMAR PANCHAL"},
+{name:"RAVAL PARV MUKESHKUMAR"},
+{name:"VYASAN JIGNESHBHAI PATEL"},
+{name:"SHIVAM SHAILUNKUMAR PATEL"},
+{name:"SHREYANKUMARABHAI BIPINSINH RATHOD"},
+{name:"MITUL PRAVINBHAI MER"},
+{name:"VAIDYA TUSHARKUMAR PATEL"},
+{name:"PATEL PRANSH MAULISHM"},
+{name:"PATEL MIYAN HARDIKKUMAR"},
+{name:"VEKRIA JIGNESHKUMAR DABHI"},
+{name:"RIVA VIPULKUMAR PATEL"},
+{name:"DABHI VIMALKUMAR PRAJAPATI"},
+{name:"DHARIYA RAJALGIRISHBHAI PADHIYAR"},
+{name:"MAHANSH MEHULKUMAR JOSHI"},
+{name:"RAKESH SHIVANSH SANTOSHBHAI"},
+{name:"KAPADIYA ANAYA GAUTAMKUMAR"},
+{name:"DHYEN HARIKISHAN PRAJAPATI"},
+{name:"PATEL TANMAY MANOKUMAR"},
+{name:"MAHEM VINDKUMAR LADHA"},
+{name:"HASWARDHAN SINGH MAHIPALSINH KUMPAVAT"},
+{name:"PATEL KASHVI HIMANSHUBHAI"},
+{name:"PRAJAPATI AARVI KAMLESHBHAI"},
+{name:"PATEL PHULKUNJ RISHABH"},
+{name:"AADADHYA JIGNESHKUMAR PATEL"},
+{name:"MAHIR RAHULKUMAR PATEL"},
+{name:"RUDRA NAVINKUMAR PRAJAPATI"},
+{name:"DABHI ASHVINKUMAR PRAJAPATI"},
+{name:"PATEL MANTRA ROHITBHAI"},
+{name:"KAVYA RONAKBHAI DABHI"},
+{name:"TAVNI NILESHKUMAR SOLANKI"},
+{name:"SHLOK BHAVESHKUMAR PRAJAPATI"},
+{name:"TEJAS PRAVINBHAI MER"},
+{name:"VISHAL VIPESHBHAI PATEL"},
+{name:"VISHVA ALPESHBHAI PATEL"},
+{name:"SHIVANSHKUMAR PARESHKUMAR PATEL"},
+{name:"PATEL MEGH CHIRAGBHAI"},
+{name:"FREYAL SHAILESHKUMAR PATEL"},
+{name:"SHAURYAVEERSINH SHARGAWSINH RANA"}
+
+];
+
+localStorage.setItem("students", JSON.stringify(students));
+localStorage.setItem("studentsImported", "yes");
+}
+
+// Display Students
+function displayStudents(data){
+
+const table = document.getElementById("studentTable");
+
+table.innerHTML = "";
+
+if(data.length === 0){
+
+table.innerHTML = `
+<tr>
+<td colspan="7" class="no-data">
+No students found.
+</td>
+</tr>
+`;
+
+return;
+}
+
+data.forEach((student,index)=>{
+
+table.innerHTML += `
+<tr>
+
+<td>${student.id || "-"}</td>
+
+<td>${student.name || "-"}</td>
+
+<td>${student.age || "-"}</td>
+
+<td>${student.parent || "-"}</td>
+
+<td>${student.contact || "-"}</td>
+
+<td>${student.level || "-"}</td>
+
+<td>
+
+<button class="edit-btn"
+onclick="editStudent(${index})">
+Edit
+</button>
+
+<button class="delete-btn"
+onclick="deleteStudent(${index})">
+Delete
+</button>
+
+</td>
+
+</tr>
+`;
+
+});
+
+}
+
+// Delete
+function deleteStudent(index){
+
+if(confirm("Delete this student?")){
+
+students.splice(index,1);
+
+localStorage.setItem(
+"students",
+JSON.stringify(students)
+);
+
+displayStudents(students);
+
+}
+
+}
+
+// Open Edit Form
+function editStudent(index){
+
+let student = students[index];
+
+document.getElementById("editIndex").value = index;
+
+document.getElementById("editId").value =
+student.id || "";
+
+document.getElementById("editName").value =
+student.name || "";
+
+document.getElementById("editAge").value =
+student.age || "";
+
+document.getElementById("editParent").value =
+student.parent || "";
+
+document.getElementById("editContact").value =
+student.contact || "";
+
+document.getElementById("editLevel").value =
+student.level || "";
+
+document.getElementById("editAddress").value =
+student.address || "";
+
+document.getElementById("editModal").style.display =
+"block";
+
+}
+
+// Close Edit Form
+function closeModal(){
+
+document.getElementById("editModal").style.display =
+"none";
+
+}
+
+// Save Edit
+function saveEdit(){
+
+let index =
+document.getElementById("editIndex").value;
+
+students[index] = {
+
+id:
+document.getElementById("editId").value,
+
+name:
+document.getElementById("editName").value,
+
+age:
+document.getElementById("editAge").value,
+
+parent:
+document.getElementById("editParent").value,
+
+contact:
+document.getElementById("editContact").value,
+
+level:
+document.getElementById("editLevel").value,
+
+address:
+document.getElementById("editAddress").value
+
+};
+
+localStorage.setItem(
+"students",
+JSON.stringify(students)
+);
+
+displayStudents(students);
+
+closeModal();
+
+alert("Student Updated Successfully!");
+
+}
+
+// Search
+document.getElementById("searchInput")
+.addEventListener("keyup",function(){
+
+let value = this.value.toLowerCase();
+
+let filtered = students.filter(student =>
+(student.name || "")
+.toLowerCase()
+.includes(value)
+);
+
+displayStudents(filtered);
+
+});
+
+// Initial Load
+displayStudents(students);
+
+</script>
+
+
+
+</body>
+</html>
